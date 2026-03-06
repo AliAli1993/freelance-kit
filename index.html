@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreelanceKit — Free Tools for Freelancers & Consultants</title>
+  <meta name="description" content="Free freelancer tools: calculate your hourly rate, generate professional invoices, and build client proposals — all in one place. No signup required." />
+  <meta name="keywords" content="freelance rate calculator, invoice generator free, freelancer tools, hourly rate calculator, proposal generator" />
+  <meta property="og:title" content="FreelanceKit — Free Tools for Freelancers" />
+  <meta property="og:description" content="Calculate your rate, generate invoices, build proposals. Free, fast, no signup." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Google AdSense — replace ca-pub-XXXXXXXXXXXXXXXX with your publisher ID -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="header-inner">
+    <div class="logo">💼 FreelanceKit</div>
+    <nav>
+      <a href="#rate-calc" class="nav-link">Rate Calc</a>
+      <a href="#invoice" class="nav-link">Invoices</a>
+      <a href="#proposal" class="nav-link">Proposals</a>
+    </nav>
+    <a href="https://ko-fi.com" target="_blank" class="kofi-btn" rel="noopener">☕ Buy me a coffee</a>
+  </div>
+</header>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">100% Free · No Signup · No BS</div>
+    <h1>The <span class="grad">freelancer's</span> toolkit</h1>
+    <p class="hero-sub">Calculate what to charge. Generate invoices in seconds. Build winning proposals. Everything you need to run your freelance business.</p>
+    <div class="hero-cta">
+      <a href="#rate-calc" class="btn-primary">Get Started Free</a>
+      <a href="#invoice" class="btn-ghost">Create an Invoice →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>3</strong><span>Free tools</span></div>
+      <div class="stat"><strong>0</strong><span>Signups needed</span></div>
+      <div class="stat"><strong>PDF</strong><span>Export ready</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── AD SLOT 1 (Top Banner) ── -->
+<div class="ad-slot ad-banner" id="ad-top">
+  <!-- AdSense banner 728x90 or responsive -->
+  <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+  <!-- Remove the placeholder div below once AdSense is active -->
+  <div class="ad-placeholder">Advertisement</div>
+</div>
+
+<!-- ── RATE CALCULATOR ── -->
+<section id="rate-calc" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>💰 Freelance Rate Calculator</h2>
+      <p>Find out exactly what you should charge — and stop leaving money on the table.</p>
+    </div>
+
+    <div class="tool-grid">
+      <div class="tool-card">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Desired Annual Income ($)</label>
+            <input type="number" id="rc-income" value="80000" min="0" />
+          </div>
+          <div class="form-group">
+            <label>Billable Hours per Week</label>
+            <input type="number" id="rc-hours" value="30" min="1" max="80" />
+          </div>
+          <div class="form-group">
+            <label>Weeks Vacation per Year</label>
+            <input type="number" id="rc-vacation" value="3" min="0" max="52" />
+          </div>
+          <div class="form-group">
+            <label>Annual Business Expenses ($)</label>
+            <input type="number" id="rc-expenses" value="5000" min="0" />
+          </div>
+          <div class="form-group">
+            <label>Tax Rate (%)</label>
+            <input type="number" id="rc-tax" value="30" min="0" max="60" />
+          </div>
+          <div class="form-group">
+            <label>Profit Buffer (%)</label>
+            <input type="number" id="rc-buffer" value="15" min="0" max="50" />
+          </div>
+        </div>
+        <button class="btn-calc" onclick="calcRate()">Calculate My Rate</button>
+      </div>
+
+      <div class="results-card" id="rc-results">
+        <div class="result-main">
+          <div class="result-big" id="rc-hourly">$0</div>
+          <div class="result-label">Recommended Hourly Rate</div>
+        </div>
+        <div class="result-row"><span>Daily Rate (8h)</span>     <strong id="rc-daily">—</strong></div>
+        <div class="result-row"><span>Weekly Rate</span>         <strong id="rc-weekly">—</strong></div>
+        <div class="result-row"><span>Monthly Gross Target</span><strong id="rc-monthly">—</strong></div>
+        <div class="result-row"><span>Billable Hours/Year</span> <strong id="rc-bh">—</strong></div>
+        <hr />
+        <div class="result-row highlight"><span>Budget Tier</span><strong id="rc-tier">—</strong></div>
+        <div class="rate-tip" id="rc-tip"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── AD SLOT 2 (Mid) ── -->
+<div class="ad-slot ad-rect" id="ad-mid">
+  <div class="ad-placeholder">Advertisement</div>
+</div>
+
+<!-- ── INVOICE GENERATOR ── -->
+<section id="invoice" class="section alt">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>🧾 Invoice Generator</h2>
+      <p>Create professional invoices and export to PDF — free, forever, no watermark.</p>
+    </div>
+
+    <div class="invoice-builder">
+      <div class="inv-form">
+        <div class="inv-section-title">Your Business</div>
+        <div class="form-row">
+          <input type="text" id="inv-from-name" placeholder="Your Name / Business Name" />
+          <input type="text" id="inv-from-email" placeholder="your@email.com" />
+        </div>
+        <textarea id="inv-from-addr" placeholder="Your address (optional)" rows="2"></textarea>
+
+        <div class="inv-section-title">Client</div>
+        <div class="form-row">
+          <input type="text" id="inv-to-name" placeholder="Client Name / Company" />
+          <input type="text" id="inv-to-email" placeholder="client@email.com" />
+        </div>
+        <textarea id="inv-to-addr" placeholder="Client address (optional)" rows="2"></textarea>
+
+        <div class="inv-section-title">Invoice Details</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Invoice #</label>
+            <input type="text" id="inv-num" value="INV-001" />
+          </div>
+          <div class="form-group">
+            <label>Issue Date</label>
+            <input type="date" id="inv-date" />
+          </div>
+          <div class="form-group">
+            <label>Due Date</label>
+            <input type="date" id="inv-due" />
+          </div>
+        </div>
+
+        <div class="inv-section-title">Line Items</div>
+        <div id="inv-items">
+          <div class="inv-item-header">
+            <span>Description</span><span>Qty</span><span>Rate</span><span>Total</span><span></span>
+          </div>
+          <div id="inv-item-list"></div>
+        </div>
+        <button class="btn-add-item" onclick="addItem()">+ Add Line Item</button>
+
+        <div class="inv-section-title">Notes</div>
+        <textarea id="inv-notes" placeholder="Payment terms, bank details, thank you note..." rows="3"></textarea>
+
+        <div class="inv-tax-row">
+          <label>Tax / VAT (%)</label>
+          <input type="number" id="inv-tax" value="0" min="0" max="100" style="width:80px" />
+        </div>
+      </div>
+
+      <!-- Live Preview -->
+      <div class="inv-preview-wrap">
+        <div class="inv-preview" id="invoice-preview">
+          <!-- Generated by JS -->
+        </div>
+        <div class="inv-actions">
+          <button class="btn-primary" onclick="printInvoice()">📄 Save as PDF</button>
+          <button class="btn-ghost" onclick="resetInvoice()">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── AFFILIATE TOOLS ── -->
+<section class="section affiliates">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>🔧 Tools We Recommend</h2>
+      <p>Trusted tools used by thousands of freelancers.</p>
+    </div>
+    <div class="affiliate-grid">
+      <a class="aff-card" href="https://www.freshbooks.com" target="_blank" rel="noopener nofollow">
+        <div class="aff-icon">📊</div>
+        <div class="aff-name">FreshBooks</div>
+        <div class="aff-desc">Accounting & invoicing software for small businesses</div>
+        <div class="aff-badge">Try Free →</div>
+      </a>
+      <a class="aff-card" href="https://www.bonsai.io" target="_blank" rel="noopener nofollow">
+        <div class="aff-icon">🌿</div>
+        <div class="aff-name">Bonsai</div>
+        <div class="aff-desc">Contracts, invoices & time tracking for freelancers</div>
+        <div class="aff-badge">Try Free →</div>
+      </a>
+      <a class="aff-card" href="https://www.upwork.com" target="_blank" rel="noopener nofollow">
+        <div class="aff-icon">💼</div>
+        <div class="aff-name">Upwork</div>
+        <div class="aff-desc">Find freelance clients on the world's largest platform</div>
+        <div class="aff-badge">Get Started →</div>
+      </a>
+      <a class="aff-card" href="https://www.notion.com" target="_blank" rel="noopener nofollow">
+        <div class="aff-icon">📝</div>
+        <div class="aff-name">Notion</div>
+        <div class="aff-desc">Manage projects, clients, and notes all in one place</div>
+        <div class="aff-badge">Free Plan →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROPOSAL GENERATOR ── -->
+<section id="proposal" class="section alt">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>📋 Proposal Generator</h2>
+      <p>Fill in the blanks — get a professional client proposal ready to send.</p>
+    </div>
+
+    <div class="tool-grid">
+      <div class="tool-card">
+        <div class="form-group"><label>Your Name / Company</label>
+          <input type="text" id="prop-your-name" placeholder="e.g. Jane Smith Consulting" /></div>
+        <div class="form-group"><label>Client Name</label>
+          <input type="text" id="prop-client" placeholder="e.g. Acme Corp" /></div>
+        <div class="form-group"><label>Project Title</label>
+          <input type="text" id="prop-title" placeholder="e.g. E-commerce Website Redesign" /></div>
+        <div class="form-group"><label>What problem are you solving?</label>
+          <textarea id="prop-problem" rows="2" placeholder="e.g. Your current website has high bounce rates and doesn't convert visitors to customers."></textarea></div>
+        <div class="form-group"><label>Your Solution / Approach</label>
+          <textarea id="prop-solution" rows="2" placeholder="e.g. I will redesign your site with a focus on conversion, mobile UX, and fast load times."></textarea></div>
+        <div class="form-group"><label>Deliverables (comma-separated)</label>
+          <input type="text" id="prop-deliverables" placeholder="e.g. Homepage, 5 inner pages, Mobile design, SEO setup" /></div>
+        <div class="form-row">
+          <div class="form-group"><label>Timeline</label>
+            <input type="text" id="prop-timeline" placeholder="e.g. 4 weeks" /></div>
+          <div class="form-group"><label>Project Fee ($)</label>
+            <input type="number" id="prop-fee" placeholder="e.g. 3500" /></div>
+        </div>
+        <div class="form-group"><label>Your Relevant Experience</label>
+          <textarea id="prop-experience" rows="2" placeholder="e.g. 5+ years building Shopify stores. Clients include X, Y, Z."></textarea></div>
+        <button class="btn-calc" onclick="generateProposal()">Generate Proposal</button>
+      </div>
+
+      <div class="prop-output-wrap">
+        <div id="proposal-output" class="prop-output">
+          <p class="prop-placeholder">Fill in the form and click <strong>Generate Proposal</strong> to see your ready-to-send proposal here.</p>
+        </div>
+        <button class="btn-ghost" id="copy-prop-btn" onclick="copyProposal()" style="display:none;margin-top:0.8rem;width:100%">📋 Copy to Clipboard</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── AD SLOT 3 (Footer) ── -->
+<div class="ad-slot ad-banner" id="ad-footer">
+  <div class="ad-placeholder">Advertisement</div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">💼 FreelanceKit</div>
+    <p>Free tools for independent workers. No signup, no limits, no nonsense.</p>
+    <div class="footer-kofi">
+      <p>If this saved you time, consider buying us a coffee ☕</p>
+      <a href="https://ko-fi.com" target="_blank" class="kofi-btn large" rel="noopener">Support FreelanceKit on Ko-fi</a>
+    </div>
+    <p class="footer-note">© 2025 FreelanceKit · Built with ❤️ for freelancers everywhere</p>
+  </div>
+</footer>
+
+<!-- Print styles for invoice -->
+<div id="print-area" style="display:none"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
